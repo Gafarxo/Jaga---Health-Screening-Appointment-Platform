@@ -5,7 +5,6 @@ import { callAction,listenEvents,listenSlots,listenMyBookings } from './api';
 import { demoEvents,demoSlots,readDemoBookings,saveDemoBookings } from './data';
 import {canReserve,formatDateTime,seatsRemaining} from './booking';
 import type {Appointment,Role,ScreeningEvent,Slot} from './types';
-const roleName=(r:Role)=>r==='admin'?'Administrator':r==='organizer'?'Organizer':'Community member';
 export default function App(){
  const [user,setUser]=useState<User|null>(null),[role,setRole]=useState<Role>('member'),[view,setView]=useState<'browse'|'bookings'|'organizer'|'admin'>('browse');
  const [events,setEvents]=useState<ScreeningEvent[]>(cloudEnabled?[]:demoEvents),[slots,setSlots]=useState<Slot[]>(cloudEnabled?[]:demoSlots),[bookings,setBookings]=useState<Appointment[]>(readDemoBookings());
