@@ -1,0 +1,10 @@
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { getFunctions } from 'firebase/functions';
+const projectId=import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined;
+export const cloudEnabled=Boolean(projectId && import.meta.env.VITE_FIREBASE_API_KEY && import.meta.env.VITE_FIREBASE_APP_ID);
+const app=cloudEnabled?initializeApp({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,projectId,appId:import.meta.env.VITE_FIREBASE_APP_ID}):null;
+export const auth=app?getAuth(app):null;
+export const db=app?getFirestore(app):null;
+export const functions=app?getFunctions(app,import.meta.env.VITE_FIREBASE_REGION || 'asia-southeast1'):null;
